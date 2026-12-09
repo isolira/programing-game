@@ -9,7 +9,10 @@ const STAGES = [
     learnBody: "コマンドは、最初の言葉が「何をするか」（動詞）、後ろに続く言葉が「何に・どこに」（対象）を表す。英語の略語になっていることが多い。cp は copy、ls は list、grep は「条件に合う行を探す」、> は「出力をファイルへ送る」という意味だ。",
     learnExample: "例：grep \"error\" app.log > errors.txt → 「error を含む行を探す」＋「app.log から」＋「errors.txt へ送る」",
     learnWhy: "実務で役立つ理由：初めて見るコマンドでも、最初の言葉と後ろの言葉に分けて読めば、暗記しなくても意味を推測できる。ログから必要な行だけを取り出すのは、実務でよくある作業だ。",
-    predictNote: "まず、答えを出す前に予測してみよう。正解かどうかはまだ出さない。",
+    predictNote: "まず、答えを出す前に予測してみよう。ここでは、最終的な答えではなく、コマンドの意味を予測する。",
+    predictQuestion: "grep は、何をする命令だと思う？",
+    predictChoices: ["条件に合う行を探す", "ファイルを削除する", "ファイルの中身を表示する", "ファイルをコピーする"],
+    predictCorrect: 0,
     clues: [
       { label: "端末", x: 80, y: 70, text: "端末の履歴：$ grep \"error\" app.log > errors.txt" },
       { label: "ログ", x: 400, y: 70, text: "app.log の一部：\nINFO 起動しました\nERROR 接続に失敗しました\nINFO 処理を続けます\nERROR 時間切れになりました" },
@@ -31,9 +34,9 @@ const STAGES = [
     analysisCorrect: 1,
     analysisExplanation: "「>」とその後ろが決め手だ。「>」は出力をファイルへ送る意味で、その後ろが送り先になる。grep が「探す」、> が「送る」を表す。",
     hints: [
-      "どこから読むか：コマンドを、左から右へ、1つずつ分けて読んでみよう。",
-      "何に注目するか：「>」の前後で、何が・どこへ行くのかを分けて考えよう。",
-      "考え方の手がかり：grep は、条件に合う行だけを取り出す命令だ。取り出した行は、どこへ行く？"
+      "grep は、条件に合う行を探す命令だ。",
+      "「>」は、出力をファイルへ送るという意味だ。",
+      "app.log は、読む元のファイルの名前だ。"
     ],
     explanation: "正解は「error を含む行だけが入る」。grep は条件に合う行だけを取り出し、> はその出力を errors.txt へ送る。つまり、ERROR の2行だけが errors.txt に入る。コマンドは「何を・どこから・どこへ」という構造で読むと、暗記しなくても意味が分かる。",
     applyQuestion: "応用：コマンド「sort names.txt > sorted.txt」は何をしているか。",
@@ -51,7 +54,10 @@ const STAGES = [
     learnBody: "変数は、データに名前をつけて置いておく場所だ。= は「等しい」ではなく「入れる」という意味で、右側の値を左側の名前に入れる。for は「繰り返す」という意味で、リストの中身を1つずつ取り出して、同じ処理を繰り返す。プログラムは上から順に進み、代入するたびに中身が変わる。",
     learnExample: "例：count = 0 → count に 0 を入れる。for n in [2, 4, 6] → n が 2、4、6 と変わるたびに、count = count + n を繰り返す。",
     learnWhy: "実務で役立つ理由：変数の値がどこで変わるかを追えれば、初めて見るプログラムでも、データの流れが読めるようになる。合計や集計は、実務でよく出てくる考え方だ。",
-    predictNote: "まず、答えを出す前に予測してみよう。正解かどうかはまだ出さない。",
+    predictNote: "まず、答えを出す前に予測してみよう。ここでは、最終的な答えではなく、言葉の意味を予測する。",
+    predictQuestion: "for は、何をする言葉だと思う？",
+    predictChoices: ["繰り返す", "止める", "表示する", "足す"],
+    predictCorrect: 0,
     clues: [
       { label: "コード", x: 80, y: 70, text: "見つかったコード：\ncount = 0\nfor n in [2, 4, 6]:\n    count = count + n\nprint(count)" },
       { label: "実行結果", x: 400, y: 70, text: "実行結果の記録：\n1回目：count は 2 になった\n2回目：count は 6 になった\n3回目：count は 12 になった" },
@@ -68,9 +74,9 @@ const STAGES = [
     analysisCorrect: 2,
     analysisExplanation: "count = count + n が決め手だ。これが「今の count に n を足して、また count に入れる」という意味で、合計が作られていく。",
     hints: [
-      "どこから読むか：変数の値が変わる場所を、上から順に追ってみよう。",
-      "何に注目するか：繰り返しの中で、count に何が足されていくかを見よう。",
-      "考え方の手がかり：2、4、6 を順に足すと、いくつになる？"
+      "for は、繰り返すという意味だ。",
+      "= は、右側の値を左側に入れるという意味だ。",
+      "print は、表示するという意味だ。"
     ],
     explanation: "正解は 12。最初 count は 0、n が 2 のとき 2、4 のとき 6、6 のとき 12 になり、最後に 12 が表示される。変数は「名前のついた置き場所」で、代入するたびに中身が変わる。データの流れを上から追うのが、コードを読む基本だ。",
     applyQuestion: "応用：total = 0、for n in [1, 3, 5]: total = total + n、print(total) のとき、表示される値はいくつか。",
@@ -85,6 +91,7 @@ let stageIndex = 0;
 let hintIndex = 0;
 let answered = false;
 let prediction = -1;
+let predictionWasCorrect = false;
 let collectedClues = [];
 let applied = JSON.parse(localStorage.getItem("code-quest-applied-v1") || "[]");
 let cleared = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]");
@@ -253,15 +260,16 @@ $("btn-to-answer").addEventListener("click", () => {
   $("pred-title").textContent = `予測 — ステージ${s.id} ${s.title}`;
   $("pred-note").textContent = s.predictNote;
   $("pred-material").textContent = s.material + "\n" + s.materialText;
-  $("pred-question").textContent = s.question;
+  $("pred-question").textContent = s.predictQuestion;
   $("pred-recorded").textContent = "";
   $("btn-to-answer2").classList.add("hidden");
   const box = $("pred-choices"); box.innerHTML = "";
-  s.choices.forEach((c, i) => {
+  s.predictChoices.forEach((c, i) => {
     const b = document.createElement("button");
     b.textContent = c;
     b.addEventListener("click", () => {
       prediction = i;
+      predictionWasCorrect = (i === s.predictCorrect);
       $("pred-recorded").textContent = "予測を記録した。正解かどうかは、まだ出さない。次は分析して、回答しよう。";
       $("btn-to-answer2").classList.remove("hidden");
     });
@@ -307,7 +315,7 @@ $("btn-to-answer3").addEventListener("click", () => {
       if (answered) return;
       answered = true;
       if (i === s.correct) {
-        $("ans-result").textContent = prediction === s.correct ? "正解です。予測も当たっていた。" : "正解です。予測とは違ったが、分析して直せた。";
+        $("ans-result").textContent = predictionWasCorrect ? "正解です。命令の意味の予測も当たっていた。" : "正解です。命令の意味の予測とは違ったが、分析して直せた。";
         if (!cleared.includes(s.id)) { cleared.push(s.id); save(); }
       } else {
         $("ans-result").textContent = "不正解です。解説で理由を確認しましょう。ヒントも見られます。";
