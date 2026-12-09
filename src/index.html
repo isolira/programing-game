@@ -17,6 +17,14 @@
     <p class="note">プロトタイプ：ステージ1〜2だけ遊べます。矢印キー / WASD で移動、E で調べる。</p>
   </section>
 
+  <section id="screen-learn" class="screen hidden">
+    <h2 id="learn-title">学ぶ</h2>
+    <p id="learn-body"></p>
+    <pre id="learn-example"></pre>
+    <p id="learn-why"></p>
+    <button id="btn-learn-next">調査に出かける</button>
+  </section>
+
   <section id="screen-map" class="screen hidden">
     <h2 id="map-title">管制室</h2>
     <p id="map-status">ステージ1：コマンドの構造を読む</p>
@@ -40,6 +48,15 @@
     <button id="btn-back-map">マップに戻る</button>
   </section>
 
+  <section id="screen-predict" class="screen hidden">
+    <h2 id="pred-title">予測してみよう</h2>
+    <p id="pred-note"></p>
+    <p id="pred-question"></p>
+    <div id="pred-choices"></div>
+    <p id="pred-recorded"></p>
+    <button id="btn-to-answer2" class="hidden">分析して回答する</button>
+  </section>
+
   <section id="screen-answer" class="screen hidden">
     <h2 id="ans-title">回答</h2>
     <p id="ans-question"></p>
@@ -57,6 +74,16 @@
     <h2>解説</h2>
     <p id="exp-text"></p>
     <button id="btn-next-stage">次のステージへ</button>
+  </section>
+
+  <section id="screen-apply" class="screen hidden">
+    <h2>応用してみよう</h2>
+    <p>同じ考え方で、別の例に挑戦しよう。</p>
+    <p id="apply-question"></p>
+    <div id="apply-choices"></div>
+    <p id="apply-result"></p>
+    <p id="apply-explanation" class="hidden"></p>
+    <button id="btn-apply-next" class="hidden">次のステージへ</button>
   </section>
 
   <section id="screen-complete" class="screen hidden">
