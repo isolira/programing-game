@@ -51,3 +51,5 @@ pre {
 }
 .note { color: #8a9a8a; font-size: 14px; }
 #hint-box { border: 1px solid #4a6a52; padding: 12px; margin: 12px 0; }
+.icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
+h2 .icon { width: 20px; height: 20px; vertical-align: -4px; }

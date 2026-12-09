@@ -1,0 +1,1 @@
+{"description":"CODE QUEST — プログラミングの本質を学ぶ2D教育ゲーム（プロトタイプ）。ゲーム本体はフレームワークなしのJavaScript、ビルドツールなし、バックエンドなし。axe-coreとPlaywrightは開発用のみ。","devDependencies":{"axe-core":"^4.14.1","playwright":"^1.65.2"},"name":"code-quest","private":true,"scripts":{"test:a11y":"node tests/a11y.mjs","test:e2e":"node tests/e2e.mjs"},"type":"commonjs","version":"0.1.0"}
