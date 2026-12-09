@@ -6,7 +6,21 @@ body {
   padding: 24px;
   line-height: 1.7;
 }
-#app { max-width: 640px; margin: 0 auto; }
+#app { max-width: 640px; margin: 0 auto; position: relative; }
+#clue-memo { position: absolute; top: 0; right: 0; z-index: 10; text-align: right; }
+#clue-memo-list {
+  background: #0a0f0c;
+  border: 1px solid #4a6a52;
+  padding: 12px;
+  margin-top: 4px;
+  text-align: left;
+  max-width: 320px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+#clue-memo-list pre { border: none; padding: 4px 0; margin: 4px 0; }
+.clue-item { border-bottom: 1px solid #2a3d2f; padding: 6px 0; }
+.clue-item button { margin: 0; padding: 4px 8px; font-size: 14px; }
 h1 { color: #9fd8a8; letter-spacing: 0.1em; }
 h2 { color: #9fd8a8; }
 .sub { color: #8a9a8a; }

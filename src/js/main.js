@@ -95,7 +95,33 @@ const $ = (id) => document.getElementById(id);
 const screens = ["screen-title", "screen-learn", "screen-map", "screen-investigate", "screen-predict", "screen-analysis", "screen-answer", "screen-explain", "screen-apply", "screen-complete", "screen-progress"];
 function show(id) {
   screens.forEach((s) => $(s).classList.toggle("hidden", s !== id));
+  $("clue-memo").classList.toggle("hidden", id === "screen-title" || id === "screen-complete");
   if (id === "screen-map") drawMap();
+}
+function renderClueMemo() {
+  const list = $("clue-memo-list");
+  list.innerHTML = "";
+  const s = currentStage();
+  if (!collectedClues.length) {
+    const p = document.createElement("p");
+    p.textContent = "まだ手がかりを集めていない。";
+    list.appendChild(p);
+    return;
+  }
+  collectedClues.forEach((ci) => {
+    const clue = s.clues[ci];
+    const div = document.createElement("div");
+    div.className = "clue-item";
+    const b = document.createElement("button");
+    b.textContent = clue.label;
+    const pre = document.createElement("pre");
+    pre.textContent = clue.text;
+    pre.classList.add("hidden");
+    b.addEventListener("click", () => pre.classList.toggle("hidden"));
+    div.appendChild(b);
+    div.appendChild(pre);
+    list.appendChild(div);
+  });
 }
 function save() { localStorage.setItem(SAVE_KEY, JSON.stringify(cleared)); localStorage.setItem("code-quest-applied-v1", JSON.stringify(applied)); }
 function currentStage() { return STAGES[stageIndex]; }
@@ -191,8 +217,13 @@ function investigate() {
     }
   }
   $("map-status").textContent = `ステージ${s.id}：${s.title} — 手がかりを3つ集めよう（${collectedClues.length}/3）`;
+  renderClueMemo();
   show("screen-investigate");
 }
+$("btn-clue-memo").addEventListener("click", () => {
+  renderClueMemo();
+  $("clue-memo-list").classList.toggle("hidden");
+});
 $("btn-investigate").addEventListener("click", investigate);
 $("btn-to-answer").addEventListener("click", () => {
   const s = currentStage();
