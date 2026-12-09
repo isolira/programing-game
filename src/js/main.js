@@ -13,7 +13,8 @@ function loadJson(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
   catch (e) { return fallback; }
 }
-let clearedChapters = loadJson(CHAPTERS_KEY, {}); // {1:[1], 2:[2], ...}
+let clearedChapters = loadJson(CHAPTERS_KEY, {}); // {1:[1..38], 2:[2], ...}
+function stageKey() { return currentChapter.id + "-" + currentStage().id; } // 章をまたいで重ならない応用の記録用キー
 let applied = loadJson(APPLIED_KEY, []);
 function save() {
   localStorage.setItem(CHAPTERS_KEY, JSON.stringify(clearedChapters));
@@ -187,7 +188,7 @@ function startChapter(ch) {
 }
 function showLearn() {
   const s = currentStage();
-  $("learn-title").textContent = "第" + currentChapter.id + "章 ステージ" + s.id + "：" + s.learnTitle;
+  $("learn-title").textContent = "第" + currentChapter.id + "章 ステージ" + (stageIndex + 1) + "：" + s.learnTitle;
   $("learn-body").textContent = s.learnBody;
   $("learn-example").textContent = s.learnExample;
   $("learn-why").textContent = s.learnWhy;
@@ -199,7 +200,7 @@ function showMapForStage() {
   collectedClues = [];
   player.x = 60; moveTargetX = 60;
   $("map-title").textContent = "第" + currentChapter.id + "章 " + currentChapter.area;
-  $("map-status").textContent = "ステージ" + s.id + "：" + s.title + " — 手がかりを3つ集めよう（0/3）";
+  $("map-status").textContent = "ステージ" + (stageIndex + 1) + "：" + s.title + " — 手がかりを3つ集めよう（0/3）";
   show("screen-map");
 }
 function investigate() {
@@ -209,7 +210,7 @@ function investigate() {
     return;
   }
   const s = currentStage();
-  $("inv-title").textContent = "調査 — ステージ" + s.id + " " + s.title;
+  $("inv-title").textContent = "調査 — ステージ" + (stageIndex + 1) + " " + s.title;
   if (!collectedClues.includes(near.index)) {
     collectedClues.push(near.index);
     $("inv-material").textContent = near.text;
@@ -223,7 +224,7 @@ function investigate() {
     $("inv-text").textContent = s.materialText + " 手がかりが3つそろった。予測へ進もう。";
   }
   $("btn-to-answer").classList.toggle("hidden", collectedClues.length < 3);
-  $("map-status").textContent = "ステージ" + s.id + "：" + s.title +
+  $("map-status").textContent = "ステージ" + (stageIndex + 1) + "：" + s.title +
     " — 手がかりを3つ集めよう（" + collectedClues.length + "/3）";
   renderClueMemo();
   show("screen-investigate");
@@ -240,7 +241,7 @@ function choiceButtons(box, choices, onPick) {
 function showPredict() {
   const s = currentStage();
   prediction = -1;
-  $("pred-title").textContent = "予測 — ステージ" + s.id + " " + s.title;
+  $("pred-title").textContent = "予測 — ステージ" + (stageIndex + 1) + " " + s.title;
   $("pred-note").textContent = s.predictNote;
   $("pred-material").textContent = s.material + "\n" + s.materialText;
   $("pred-question").textContent = s.predictQuestion;
@@ -257,7 +258,7 @@ function showPredict() {
 }
 function showAnalysis() {
   const s = currentStage();
-  $("ana-title").textContent = "分析 — ステージ" + s.id + " " + s.title;
+  $("ana-title").textContent = "分析 — ステージ" + (stageIndex + 1) + " " + s.title;
   $("ana-material").textContent = s.material + "\n" + s.materialText;
   $("ana-question").textContent = s.analysisQuestion;
   $("ana-result").textContent = "";
@@ -273,7 +274,7 @@ function showAnalysis() {
 function showAnswer() {
   const s = currentStage();
   hintIndex = 0; answered = false;
-  $("ans-title").textContent = "回答 — ステージ" + s.id + " " + s.title;
+  $("ans-title").textContent = "回答 — ステージ" + (stageIndex + 1) + " " + s.title;
   $("ans-material").textContent = s.material + "\n" + s.materialText;
   $("ans-question").textContent = s.question;
   $("ans-result").textContent = "";
@@ -321,7 +322,7 @@ function showApply() {
   choiceButtons($("apply-choices"), s.applyChoices, (i) => {
     if (i === s.applyCorrect) {
       $("apply-result").textContent = "正解です。同じ考え方を、別の例でも使えた。";
-      if (!applied.includes(s.id)) { applied.push(s.id); save(); }
+      if (!applied.includes(stageKey())) { applied.push(stageKey()); save(); }
     } else {
       $("apply-result").textContent = "不正解です。解説で理由を確認しよう。";
     }
@@ -340,7 +341,7 @@ $("btn-apply-next").addEventListener("click", () => {
     $("complete-progress").textContent =
       "第" + ch.id + "章「" + ch.title + "」をクリアした。クリアした章：" +
       CHAPTERS.filter(isChapterCleared).map((c) => "第" + c.id + "章").join("、") +
-      "。応用までできたステージ：" + (applied.join("、") || "なし");
+      "。応用までできたステージ：" + (applied.map((k) => { const [c, s] = k.split("-"); return "第" + c + "章ステージ" + s; }).join("、") || "なし");
     show("screen-complete");
   } else {
     showLearn();
@@ -390,12 +391,12 @@ function showProgress(from) {
       : cleared ? "クリア済み" : unlocked ? "開いている" : "まだ開いていない（" + unlockText(ch) + "）";
     return "第" + ch.id + "章 " + ch.title + "：" + state;
   });
-  const concepts = CHAPTERS.flatMap((ch) => ch.stages)
-    .filter((s) => Object.values(clearedChapters).flat().includes(s.id))
-    .map((s) => "ステージ" + s.id + "：" + s.concept).join("、");
+  const concepts = CHAPTERS.flatMap((ch) => ch.stages
+    .filter((s) => (clearedChapters[ch.id] || []).includes(s.id))
+    .map((s) => "第" + ch.id + "章ステージ" + s.id + "：" + s.concept)).join("、");
   $("progress-text").textContent = lines.join("\n") +
     "\n学んだ考え方：" + (concepts || "なし") +
-    "\n応用までできたステージ：" + (applied.join("、") || "なし") + "。";
+    "\n応用までできたステージ：" + (applied.map((k) => { const [c, s] = k.split("-"); return "第" + c + "章ステージ" + s; }).join("、") || "なし") + "。";
   show("screen-progress");
 }
 $("btn-progress").addEventListener("click", () => showProgress("screen-map"));
@@ -408,6 +409,9 @@ window.CODE_QUEST = {
   get screen() { return screens.find((s) => !$(s).classList.contains("hidden")); },
   get playerX() { return player.x; },
   get chapter() { return currentChapter && currentChapter.id; },
+  get stage() { return stageIndex + 1; },
+  // テスト専用：指定したステージから始める（本番の遊び方では使わない）
+  jumpToStage(n) { stageIndex = Math.max(0, Math.min(n - 1, currentChapter.stages.length - 1)); showLearn(); },
   chapters: CHAPTERS,
   isChapterUnlocked,
   isChapterCleared
