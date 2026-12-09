@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CODE QUEST — プロトタイプ</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<main id="app">
+  <section id="screen-title" class="screen">
+    <h1>CODE QUEST</h1>
+    <p class="sub">Learn to Understand, Not Just to Code.</p>
+    <p>システムがおかしくなった。調査員として呼ばれた。</p>
+    <button id="btn-start">はじめる</button>
+    <button id="btn-continue">つづきから</button>
+    <p class="note">プロトタイプ：ステージ1〜2だけ遊べます。矢印キー / WASD で移動、E で調べる。</p>
+  </section>
+
+  <section id="screen-map" class="screen hidden">
+    <h2 id="map-title">管制室</h2>
+    <p id="map-status">ステージ1：コマンドの構造を読む</p>
+    <canvas id="map" width="480" height="320"></canvas>
+    <div class="controls">
+      <button data-move="up">↑</button>
+      <button data-move="left">←</button>
+      <button data-move="down">↓</button>
+      <button data-move="right">→</button>
+      <button id="btn-investigate">調べる (E)</button>
+    </div>
+    <p id="map-hint">光る場所に近づいて「調べる」を押してください。</p>
+    <button id="btn-progress">進捗を見る</button>
+  </section>
+
+  <section id="screen-investigate" class="screen hidden">
+    <h2 id="inv-title">調査</h2>
+    <pre id="inv-material"></pre>
+    <p id="inv-text"></p>
+    <button id="btn-to-answer">回答へ進む</button>
+    <button id="btn-back-map">マップに戻る</button>
+  </section>
+
+  <section id="screen-answer" class="screen hidden">
+    <h2 id="ans-title">回答</h2>
+    <p id="ans-question"></p>
+    <div id="ans-choices"></div>
+    <button id="btn-hint">ヒントを見る</button>
+    <div id="hint-box" class="hidden">
+      <p id="hint-text"></p>
+      <button id="btn-hint-next">次のヒント</button>
+    </div>
+    <p id="ans-result"></p>
+    <button id="btn-to-explain" class="hidden">解説を見る</button>
+  </section>
+
+  <section id="screen-explain" class="screen hidden">
+    <h2>解説</h2>
+    <p id="exp-text"></p>
+    <button id="btn-next-stage">次のステージへ</button>
+  </section>
+
+  <section id="screen-complete" class="screen hidden">
+    <h2>プロトタイプ完了</h2>
+    <p>ステージ1〜2をクリアしました。システムが少しずつ復旧しています。</p>
+    <p id="complete-progress"></p>
+    <button id="btn-restart">はじめから</button>
+  </section>
+
+  <section id="screen-progress" class="screen hidden">
+    <h2>進捗</h2>
+    <p id="progress-text"></p>
+    <button id="btn-progress-back">戻る</button>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
