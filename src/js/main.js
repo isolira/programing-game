@@ -111,6 +111,18 @@ function drawMap() {
   ctx.fillStyle = "#9fd8a8"; ctx.beginPath(); ctx.arc(player.x, player.y, 10, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#12141a"; ctx.fillText("調", player.x - 5, player.y + 5);
 }
+$("map").addEventListener("click", (e) => {
+  const c = $("map");
+  const rect = c.getBoundingClientRect();
+  const x = Math.round((e.clientX - rect.left) * c.width / rect.width);
+  const y = Math.round((e.clientY - rect.top) * c.height / rect.height);
+  player.x = Math.max(12, Math.min(468, x));
+  player.y = Math.max(12, Math.min(308, y));
+  drawMap();
+  $("map-hint").textContent = nearPoint()
+    ? "調べられる場所があります。「調べる」を押してください。"
+    : "光る場所に近づいて「調べる」を押してください。";
+});
 function nearPoint() {
   return points.find((p) => Math.abs(p.x - player.x) < 40 && Math.abs(p.y - player.y) < 40);
 }
@@ -148,6 +160,7 @@ $("btn-to-answer").addEventListener("click", () => {
   prediction = -1;
   $("pred-title").textContent = `予測 — ステージ${s.id} ${s.title}`;
   $("pred-note").textContent = s.predictNote;
+  $("pred-material").textContent = s.material + "\n" + s.materialText;
   $("pred-question").textContent = s.question;
   $("pred-recorded").textContent = "";
   $("btn-to-answer2").classList.add("hidden");
@@ -168,6 +181,7 @@ $("btn-to-answer2").addEventListener("click", () => {
   const s = currentStage();
   hintIndex = 0; answered = false;
   $("ans-title").textContent = `回答 — ステージ${s.id} ${s.title}`;
+  $("ans-material").textContent = s.material + "\n" + s.materialText;
   $("ans-question").textContent = s.question;
   $("ans-result").textContent = "";
   $("btn-to-explain").classList.add("hidden");

@@ -36,7 +36,7 @@
       <button data-move="right">→</button>
       <button id="btn-investigate">調べる (E)</button>
     </div>
-    <p id="map-hint">光る場所に近づいて「調べる」を押してください。</p>
+    <p id="map-hint">マップをクリックすると、そこに移動します。光る場所に近づいて「調べる」を押してください。</p>
     <button id="btn-progress">進捗を見る</button>
   </section>
 
@@ -51,6 +51,7 @@
   <section id="screen-predict" class="screen hidden">
     <h2 id="pred-title">予測してみよう</h2>
     <p id="pred-note"></p>
+    <pre id="pred-material"></pre>
     <p id="pred-question"></p>
     <div id="pred-choices"></div>
     <p id="pred-recorded"></p>
@@ -59,6 +60,7 @@
 
   <section id="screen-answer" class="screen hidden">
     <h2 id="ans-title">回答</h2>
+    <pre id="ans-material"></pre>
     <p id="ans-question"></p>
     <div id="ans-choices"></div>
     <button id="btn-hint">ヒントを見る</button>
