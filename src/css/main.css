@@ -53,3 +53,15 @@ pre {
 #hint-box { border: 1px solid #4a6a52; padding: 12px; margin: 12px 0; }
 .icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 4px; }
 h2 .icon { width: 20px; height: 20px; vertical-align: -4px; }
+#chapter-list { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.chapter-card {
+  border: 1px solid #4a6a52;
+  background: #0a0f0c;
+  padding: 12px;
+}
+.chapter-card h3 { margin: 0 0 4px; }
+.chapter-card p { margin: 4px 0; }
+.chapter-card.locked { opacity: 0.6; }
+.chapter-card.cleared { border-color: #9fd8a8; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+#progress-text { white-space: pre-wrap; }

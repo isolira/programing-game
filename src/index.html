@@ -63,7 +63,15 @@
   <circle cx="12" cy="10" r="3" />
 </svg>
  つづきから</button>
-    <p class="note">プロトタイプ：ステージ1〜2だけ遊べます。矢印キー / WASD で移動、E で調べる。</p>
+    <p class="note">プロトタイプ：謎解きゲーム。第1章と第2章だけ遊べます。第3章以降は準備中です。← → キー / A D で移動、E で調べる。</p>
+  </section>
+
+
+  <section id="screen-chapters" class="screen hidden">
+    <h2>章を選ぶ</h2>
+    <p>章ごとに謎を解く。開いている章から遊べる。解放条件を満たすと、次の章が開く。</p>
+    <div id="chapter-list"></div>
+    <button id="btn-progress-chapters">進捗を見る</button>
   </section>
 
   <section id="screen-learn" class="screen hidden">
@@ -71,6 +79,7 @@
     <p id="learn-body"></p>
     <pre id="learn-example"></pre>
     <p id="learn-why"></p>
+    <p id="learn-mystery"></p>
     <button id="btn-learn-next"><svg class="icon" aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
@@ -86,16 +95,15 @@
   <circle cx="11" cy="11" r="8" />
 </svg>
  調査に出かける</button>
+    <button id="btn-learn-chapters">章選択に戻る</button>
   </section>
 
   <section id="screen-map" class="screen hidden">
     <h2 id="map-title">管制室</h2>
     <p id="map-status">ステージ1：コマンドの構造を読む</p>
-    <canvas id="map" width="480" height="320"></canvas>
+    <canvas id="map" width="480" height="200"></canvas>
     <div class="controls">
-      <button data-move="up">↑</button>
       <button data-move="left">←</button>
-      <button data-move="down">↓</button>
       <button data-move="right">→</button>
       <button id="btn-investigate"><svg class="icon" aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
@@ -113,7 +121,8 @@
 </svg>
  調べる (E)</button>
     </div>
-    <p id="map-hint">マップをクリックすると、ゆっくり移動します。光る場所に近づいて「調べる」を押してください。</p>
+    <p id="map-hint">部屋をクリックすると、ゆっくり移動します。光る場所に近づいて「調べる」を押してください。</p>
+    <button id="btn-chapters-back">章選択に戻る</button>
     <button id="btn-progress"><svg class="icon" aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
@@ -265,7 +274,7 @@
   </section>
 
   <section id="screen-complete" class="screen hidden">
-    <h2><svg class="icon" aria-hidden="true"
+    <h2 id="complete-title"><svg class="icon" aria-hidden="true"
   xmlns="http://www.w3.org/2000/svg"
   width="16"
   height="16"
@@ -284,17 +293,19 @@
   <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
 </svg>
  プロトタイプ完了</h2>
-    <p>ステージ1〜2をクリアしました。システムが少しずつ復旧しています。</p>
+    <p>章の謎を解いた。システムが少しずつ復旧しています。</p>
     <p id="complete-progress"></p>
+    <button id="btn-complete-chapters">章選択に戻る</button>
     <button id="btn-restart">はじめから</button>
   </section>
 
   <section id="screen-progress" class="screen hidden">
     <h2>進捗</h2>
-    <p id="progress-text"></p>
+    <pre id="progress-text"></pre>
     <button id="btn-progress-back">戻る</button>
   </section>
 </main>
+<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

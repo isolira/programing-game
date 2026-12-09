@@ -1,5 +1,5 @@
 // Accessibility check with axe-core (dev only, needs `npx playwright install chromium`).
-// Runs axe on the title screen and on the Learn screen and prints violations.
+// Runs axe on the title screen, the chapter select screen and the Learn screen.
 import { chromium } from 'playwright';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
@@ -13,14 +13,18 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.goto(file);
-  await page.addScriptTag({ content: axeSource });
-  const title = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }));
-  console.log('title screen violations:', title.violations.map((v) => `${v.id} (${v.impact}) ${v.help}`).join('\n') || 'none');
+  const runAxe = async (label) => {
+    await page.addScriptTag({ content: axeSource });
+    const result = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }));
+    console.log(label, 'violations:', result.violations.map((v) => `${v.id} (${v.impact}) ${v.help}`).join('\n') || 'none');
+    return result.violations.length;
+  };
+  let bad = await runAxe('title');
   await page.click('#btn-start');
-  await page.addScriptTag({ content: axeSource });
-  const learn = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }));
-  console.log('learn screen violations:', learn.violations.map((v) => `${v.id} (${v.impact}) ${v.help}`).join('\n') || 'none');
-  if (title.violations.length || learn.violations.length) process.exitCode = 1;
+  bad += await runAxe('chapter select');
+  await page.click('button[data-chapter="1"]');
+  bad += await runAxe('learn');
+  if (bad) process.exitCode = 1;
 } finally {
   await browser.close();
 }
