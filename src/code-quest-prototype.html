@@ -95,7 +95,7 @@ pre {
       <button data-move="right">→</button>
       <button id="btn-investigate">調べる (E)</button>
     </div>
-    <p id="map-hint">マップをクリックすると、そこに移動します。光る場所に近づいて「調べる」を押してください。</p>
+    <p id="map-hint">マップをクリックすると、ゆっくり移動します。光る場所に近づいて「調べる」を押してください。</p>
     <button id="btn-progress">進捗を見る</button>
   </section>
 
@@ -188,8 +188,8 @@ const STAGES = [
       { label: "メモ", x: 240, y: 250, text: "調査員のメモ：「error を含む行だけを、別のファイルにまとめたい」" }
     ],
     intro: "管制室の端末が止まっている。手がかりを3つ集めて、何が起きたか確かめよう。",
-    material: "$ grep \"error\" app.log > errors.txt\n\napp.log：\nINFO 起動しました\nERROR 接続に失敗しました\nINFO 処理を続けます\nERROR 時間切れになりました",
-    materialText: "コマンドは、app.log から error を含む行を探し、errors.txt へ送っている。手がかりを3つ集めると、この流れが分かる。",
+    material: "$ grep \"error\" app.log > errors.txt",
+    materialText: "コマンドは、app.log から error を含む行を探し、errors.txt へ送っている。app.log の中身は、手がかりメモの「ログ」で見直せる。",
     question: "このコマンドのあと、新しく作られる errors.txt の中身はどうなるか。",
     choices: [
       "app.log の中身が、すべてコピーされる",
@@ -262,6 +262,33 @@ let applied = JSON.parse(localStorage.getItem("code-quest-applied-v1") || "[]");
 let cleared = JSON.parse(localStorage.getItem(SAVE_KEY) || "[]");
 
 const player = { x: 240, y: 160 };
+let moveTarget = { x: 240, y: 160 };
+let moveAnim = null;
+const MOVE_SPEED = 90; // px per second, slow like LoL / Lobotomy
+function startMove() {
+  if (moveAnim) return;
+  let last = performance.now();
+  const step = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const dx = moveTarget.x - player.x, dy = moveTarget.y - player.y;
+    const dist = Math.hypot(dx, dy);
+    const move = MOVE_SPEED * dt;
+    if (dist <= move) {
+      player.x = moveTarget.x; player.y = moveTarget.y;
+      drawMap(); updateMapHint(); moveAnim = null; return;
+    }
+    player.x += (dx / dist) * move;
+    player.y += (dy / dist) * move;
+    drawMap(); updateMapHint();
+    moveAnim = requestAnimationFrame(step);
+  };
+  moveAnim = requestAnimationFrame(step);
+}
+function updateMapHint() {
+  $("map-hint").textContent = nearPoint()
+    ? "調べられる場所があります。「調べる」を押してください。"
+    : "マップをクリックすると、ゆっくり移動します。光る場所に近づいて「調べる」を押してください。";
+}
 
 const $ = (id) => document.getElementById(id);
 const screens = ["screen-title", "screen-learn", "screen-map", "screen-investigate", "screen-predict", "screen-analysis", "screen-answer", "screen-explain", "screen-apply", "screen-complete", "screen-progress"];
@@ -310,7 +337,7 @@ function showMapForStage() {
   collectedClues = [];
   $("map-title").textContent = s.area;
   $("map-status").textContent = `ステージ${s.id}：${s.title} — 手がかりを3つ集めよう（${collectedClues.length}/3）`;
-  player.x = 240; player.y = 160;
+  player.x = 240; player.y = 160; moveTarget = { x: 240, y: 160 };
   show("screen-map");
 }
 function clues() { return currentStage().clues; }
@@ -332,24 +359,19 @@ $("map").addEventListener("click", (e) => {
   const rect = c.getBoundingClientRect();
   const x = Math.round((e.clientX - rect.left) * c.width / rect.width);
   const y = Math.round((e.clientY - rect.top) * c.height / rect.height);
-  player.x = Math.max(12, Math.min(468, x));
-  player.y = Math.max(12, Math.min(308, y));
-  drawMap();
-  $("map-hint").textContent = nearPoint()
-    ? "調べられる場所があります。「調べる」を押してください。"
-    : "光る場所に近づいて「調べる」を押してください。";
+  moveTarget = { x: Math.max(12, Math.min(468, x)), y: Math.max(12, Math.min(308, y)) };
+  startMove();
 });
 function nearPoint() {
   const i = clues().findIndex((p) => Math.abs(p.x - player.x) < 40 && Math.abs(p.y - player.y) < 40);
   return i < 0 ? null : { ...clues()[i], index: i };
 }
 function move(dx, dy) {
-  player.x = Math.max(12, Math.min(468, player.x + dx));
-  player.y = Math.max(12, Math.min(308, player.y + dy));
-  drawMap();
-  $("map-hint").textContent = nearPoint()
-    ? "調べられる場所があります。「調べる」を押してください。"
-    : "光る場所に近づいて「調べる」を押してください。";
+  moveTarget = {
+    x: Math.max(12, Math.min(468, moveTarget.x + dx)),
+    y: Math.max(12, Math.min(308, moveTarget.y + dy))
+  };
+  startMove();
 }
 document.querySelectorAll("[data-move]").forEach((b) => {
   b.addEventListener("click", () => {

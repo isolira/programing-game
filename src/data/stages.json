@@ -31,8 +31,8 @@
       }
     ],
     "intro": "管制室の端末が止まっている。手がかりを3つ集めて、何が起きたか確かめよう。",
-    "material": "$ grep \"error\" app.log > errors.txt\n\napp.log：\nINFO 起動しました\nERROR 接続に失敗しました\nINFO 処理を続けます\nERROR 時間切れになりました",
-    "materialText": "コマンドは、app.log から error を含む行を探し、errors.txt へ送っている。手がかりを3つ集めると、この流れが分かる。",
+    "material": "$ grep \"error\" app.log > errors.txt",
+    "materialText": "コマンドは、app.log から error を含む行を探し、errors.txt へ送っている。app.log の中身は、手がかりメモの「ログ」で見直せる。",
     "question": "このコマンドのあと、新しく作られる errors.txt の中身はどうなるか。",
     "choices": [
       "app.log の中身が、すべてコピーされる",
